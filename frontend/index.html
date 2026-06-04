@@ -1,43 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>NetAssist AI</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetAssist AI — Network Troubleshooting Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Navbar -->
-<div class="navbar">
-    <h2>⚡ NetAssist AI</h2>
-</div>
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 16 16"><path d="M8 1l2 4 4 .5-3 2.8.8 4.2L8 10.5l-3.8 2 .8-4.2L2 5.5 6 5z"/></svg>
+    </div>
+    NetAssist<span style="color:var(--blue-bright)">AI</span>
+  </a>
 
-<!-- Main -->
-<div class="main">
-    <h1>Network Troubleshooting Assistant</h1>
-    <p>Describe your issue or choose a common problem</p>
+  <div class="nav-pills">
+    <button class="nav-pill active" onclick="switchTab('assistant', this)">Assistant</button>
+    <button class="nav-pill" onclick="switchTab('dashboard', this)">Dashboard</button>
+    <button class="nav-pill" onclick="switchTab('history', this)">History</button>
+    <button class="nav-pill" onclick="switchTab('docs', this)">Docs</button>
+  </div>
 
-    <!-- Cards -->
-    <div class="cards">
-        <div class="card">WiFi not connecting</div>
-        <div class="card">Slow internet</div>
-        <div class="card">Router issues</div>
-        <div class="card">Weak signal</div>
-        <div class="card">DNS problems</div>
-        <div class="card">Security concerns</div>
+  <div class="nav-right">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      All Systems Operational
+    </div>
+    <div class="avatar">AK</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-card blue">
+      <div class="stat-label">Issues Resolved</div>
+      <div class="stat-value" id="stat-resolved">2,841</div>
+      <div class="stat-sub">↑ 12% this week</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">AI Accuracy</div>
+      <div class="stat-value">98.4%</div>
+      <div class="stat-sub">Based on user feedback</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-label">Response Time</div>
+      <div class="stat-value" id="stat-rtt">1.2s</div>
+      <div class="stat-sub">Average this session</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-label">Network Status</div>
+      <div class="stat-value" style="font-size:18px; padding-top:4px; display:flex; align-items:center; gap:6px">
+        <span style="color:var(--green); font-size:22px">●</span> Online
+      </div>
+      <div class="stat-sub">Latency: <span id="stat-latency">18ms</span></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <svg viewBox="0 0 12 12"><path d="M6 0l1.5 3.5 3.5.5-2.5 2.4.6 3.6L6 8.5 2.9 10l.6-3.6L1 4l3.5-.5z"/></svg>
+      Powered by Groq LLM Engine
+    </div>
+    <h1>Diagnose any network issue<br>in seconds.</h1>
+    <p>Describe your problem below or choose a common issue to get<br>AI-driven step-by-step diagnostics instantly.</p>
+  </div>
+
+  <!-- QUICK CARDS -->
+  <div class="quick-cards">
+    <button class="quick-card" onclick="sendQuick('My WiFi won\'t connect. Help me troubleshoot.')">
+      <div class="card-icon" style="background:rgba(59,130,246,0.12)">📶</div>
+      <div class="card-info">
+        <div class="card-title">WiFi not connecting</div>
+        <div class="card-sub">Auth, DHCP, driver issues</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+    <button class="quick-card" onclick="sendQuick('My internet is very slow. What could be causing this and how do I fix it?')">
+      <div class="card-icon" style="background:rgba(245,158,11,0.12)">🐌</div>
+      <div class="card-info">
+        <div class="card-title">Slow internet</div>
+        <div class="card-sub">Bandwidth, congestion, ISP</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+    <button class="quick-card" onclick="sendQuick('I\'m having router issues. The admin panel won\'t load and devices can\'t connect.')">
+      <div class="card-icon" style="background:rgba(239,68,68,0.12)">📡</div>
+      <div class="card-info">
+        <div class="card-title">Router issues</div>
+        <div class="card-sub">Firmware, resets, config</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+    <button class="quick-card" onclick="sendQuick('My WiFi signal is weak in certain parts of my home. How do I improve coverage?')">
+      <div class="card-icon" style="background:rgba(20,184,166,0.12)">📻</div>
+      <div class="card-info">
+        <div class="card-title">Weak signal</div>
+        <div class="card-sub">Interference, placement, mesh</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+    <button class="quick-card" onclick="sendQuick('I\'m having DNS problems. Websites won\'t load but I can ping IP addresses.')">
+      <div class="card-icon" style="background:rgba(139,92,246,0.12)">🔍</div>
+      <div class="card-info">
+        <div class="card-title">DNS problems</div>
+        <div class="card-sub">Resolution, cache, servers</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+    <button class="quick-card" onclick="sendQuick('I have security concerns about my network. How do I check if it\'s been compromised?')">
+      <div class="card-icon" style="background:rgba(34,197,94,0.12)">🔒</div>
+      <div class="card-info">
+        <div class="card-title">Security concerns</div>
+        <div class="card-sub">Intrusion, encryption, audit</div>
+      </div>
+      <span class="card-arrow">›</span>
+    </button>
+  </div>
+
+  <!-- SECTION DIVIDER -->
+  <div class="section-divider">
+    <span>Conversation</span>
+  </div>
+
+  <!-- CHAT WRAPPER -->
+  <div class="chat-wrapper">
+    <div class="chat-area" id="chat-area">
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="var(--blue-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <h3>Start a conversation</h3>
+        <p>Choose a quick-issue card above or type your network problem below. I'll walk you through it step by step.</p>
+      </div>
     </div>
 
-    <!-- Chat -->
-    <div id="chatBox" class="chat-box"></div>
-</div>
+    <!-- INPUT BAR -->
+    <div class="input-bar-wrap">
+      <div class="input-bar">
+        <div class="input-actions-left">
+          <button class="input-btn" title="Attach file">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M4.5 3A3.5 3.5 0 001 6.5V13a3 3 0 006 0V6a1.5 1.5 0 00-3 0v5.5a.5.5 0 001 0V6a.5.5 0 011 0v7a2 2 0 01-4 0V6.5a2.5 2.5 0 015 0V13a3.5 3.5 0 01-7 0V6.5A4.5 4.5 0 0113 6.5V13a.5.5 0 001 0V6.5A5.5 5.5 0 004.5 1v2z"/></svg>
+          </button>
+          <button class="input-btn" title="Diagnostics mode" id="diag-btn" onclick="toggleDiag()" style="font-size:13px; font-weight:600; font-family:var(--font-display)">⚡</button>
+        </div>
 
-<!-- Input -->
-<div class="input-area">
-    <input type="text" id="problem" placeholder="Describe your network issue..." />
-    <button id="analyzeBtn">➤</button>
-</div>
+        <textarea
+          id="chat-input"
+          placeholder="Describe your network issue..."
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+
+        <button class="send-btn" id="send-btn" onclick="sendMessage()" disabled>
+          <svg viewBox="0 0 16 16"><path d="M2.5 1.5l11 5.5-11 5.5V9.5l7.5-2-7.5-2V1.5z"/></svg>
+        </button>
+      </div>
+
+      <div class="input-footer">
+        NetAssist AI may occasionally produce incorrect diagnostics — verify critical changes.
+      </div>
+    </div>
+  </div>
+
+</main>
 
 <script src="script.js"></script>
 </body>
 </html>
-
